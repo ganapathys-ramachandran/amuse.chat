@@ -18,8 +18,13 @@ Needs Go 1.24+.
 
     ./tools/build.sh && python3 -m http.server -d dist 8080
     go test ./...
+    node --test tests/*.test.js
 
 Pushing to `main` tests, builds and deploys to GitHub Pages.
+
+## New Year ball drop
+The card on the front page shows itself from 09:00 UTC on December 31 to 12:00 UTC on January 1, every year, and is
+hidden otherwise. It is the same as on kids.amuse.chat: change `site/static/js/newyear.js` in both.
 
 ## Visit counter
 Visits go to https://amusegrownups.goatcounter.com, separate from the kids site. To rename it, change

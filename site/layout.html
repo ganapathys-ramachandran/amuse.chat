@@ -12,7 +12,8 @@
   <meta name="author" content="Ganapathy Subramanian Ramachandran">
   <link rel="stylesheet" href="/styles.css">
   <script src="/js/visits.js" defer></script>
-  <script src="/js/deck.js" defer></script>
+  <script src="/js/deck.js" defer></script>{{if not .Path}}
+  <script src="/js/newyear.js" defer></script>{{end}}
   {{if .Trips}}<script src="/js/wasm_exec.js" defer></script>
   <script src="/js/trips.js" defer></script>{{end}}
 </head>
