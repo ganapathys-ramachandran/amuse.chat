@@ -17,11 +17,11 @@ type page struct {
 
 var pages = []page{
 	{Path: "", File: "landing", Title: "Amuse: for kids and grown-ups", Desc: "Little things to learn, play and share. One side for kids, one for grown-ups. Free, with no ads and no sign-up."},
-	{Path: "grownups", File: "home", Title: "Amuse for grown-ups", Desc: "Little things to play, share and plan, for grown-ups. Free, with no ads and no sign-up."},
-	{Path: "grownups/break", File: "break", Title: "Five-minute break · Amuse", Desc: "A riddle, an odd fact and a tiny challenge, new every day."},
-	{Path: "grownups/sleep", File: "sleep", Title: "Can't sleep · Amuse", Desc: "A slow breath and a story where very little happens."},
-	{Path: "grownups/two", File: "two", Title: "Date night · Amuse", Desc: "Questions for two, and a game to see how well you know each other."},
-	{Path: "grownups/away", File: "away", Title: "Need to get away · Amuse", Desc: "Plan a trip anywhere in the world: where to stay, what to search for, and a day-by-day plan.", Trips: true},
+	{Path: "unwind", File: "home", Title: "Unwind · Amuse for grown-ups", Desc: "Little things to play, share and plan, for grown-ups. Free, with no ads and no sign-up."},
+	{Path: "break", File: "break", Title: "Five-minute break · Amuse", Desc: "A riddle, an odd fact and a tiny challenge, new every day."},
+	{Path: "sleep", File: "sleep", Title: "Can't sleep · Amuse", Desc: "A slow breath and a story where very little happens."},
+	{Path: "two", File: "two", Title: "Date night · Amuse", Desc: "Questions for two, and a game to see how well you know each other."},
+	{Path: "away", File: "away", Title: "Need to get away · Amuse", Desc: "Plan a trip anywhere in the world: where to stay, what to search for, and a day-by-day plan.", Trips: true},
 }
 
 func main() {

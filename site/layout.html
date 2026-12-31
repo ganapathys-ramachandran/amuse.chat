@@ -19,7 +19,7 @@
 <body>
   <header class="site-header">
     <div class="wrap header-row">
-      <p class="brand"><a href="{{if .Path}}/grownups/{{else}}/{{end}}"><span class="logo" aria-hidden="true">🍽️</span> <span>Amuse <small>{{if .Path}}for grown-ups{{else}}for kids and grown-ups{{end}}</small></span></a></p>
+      <p class="brand"><a href="{{if .Path}}/unwind/{{else}}/{{end}}"><span class="logo" aria-hidden="true">🍽️</span> <span>Amuse <small>{{if .Path}}for grown-ups{{else}}for kids and grown-ups{{end}}</small></span></a></p>
       <div class="header-links">
 {{if .Path}}        <a class="kids-link" href="https://kids.amuse.chat/"><span aria-hidden="true">🧒</span> Kids</a>{{end}}
         <a class="kofi" href="https://ko-fi.com/ganapathy" target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee"><span aria-hidden="true">☕</span><span class="kofi-word"> Buy me a coffee</span></a>
@@ -28,7 +28,7 @@
   </header>
   <main class="wrap home" id="main">
 {{if eq .File "home"}}    <p class="back"><a href="/">← Kids or grown-ups</a></p>
-{{else if .Path}}    <p class="back"><a href="/grownups/">← All moments</a></p>
+{{else if .Path}}    <p class="back"><a href="/unwind/">← All moments</a></p>
 {{end}}{{.Body}}  </main>
   <footer class="wrap site-footer">
     <p class="visits" hidden><span aria-hidden="true">👀</span> <span><strong class="visit-count"></strong> visits and counting</span></p>

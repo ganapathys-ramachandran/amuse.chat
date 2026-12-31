@@ -3,7 +3,8 @@
 No sign-up, no ads, and nothing about you is stored or sent.
 
 - https://amuse.chat: front page with two doors
-- https://amuse.chat/grownups/: small good things for grown-ups
+- https://amuse.chat/unwind/: small good things for grown-ups, each with its own short address such as `/sleep/`
+- https://amuse.chat/kids/: a shortcut to the kids' side
 - https://kids.amuse.chat: the kids' side, in its own repo
 
 - `site/`: page words, layout, styles and scripts

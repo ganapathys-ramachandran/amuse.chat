@@ -21,7 +21,7 @@ window.addEventListener("amuse-ready", () => render(""));
 (async () => {
   try {
     const go = new Go();
-    const r = await fetch("/grownups/away/trips.wasm");
+    const r = await fetch("/away/trips.wasm");
     if (!r.ok) throw new Error(r.status);
     const { instance } = await WebAssembly.instantiate(await r.arrayBuffer(), go.importObject);
     go.run(instance);
