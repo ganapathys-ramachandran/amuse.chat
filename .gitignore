@@ -1,1 +1,10 @@
 dist/
+.DS_Store
+__pycache__/
+.playwright-mcp/
+# Private notes and keys: never in a public repo
+*.local.md
+.env
+.env.*
+*.pem
+*.key

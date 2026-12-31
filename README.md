@@ -20,7 +20,8 @@ Needs Go 1.24+.
     go test ./...
     node --test tests/*.test.js
 
-Pushing to `main` tests, builds and deploys to GitHub Pages.
+Pushing to `main` scans the whole history for secrets, then tests, builds and deploys to GitHub Pages. Never commit keys,
+passwords, account ids or personal details; private notes go in `*.local.md`, which git ignores.
 
 ## New Year ball drop
 The card on the front page shows itself from 09:00 UTC on December 31 to 12:00 UTC on January 1, every year, and is
