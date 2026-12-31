@@ -10,17 +10,18 @@ import (
 )
 
 type page struct {
-	Path, Title, Desc, Counter string
-	Trips                      bool
-	Body                       template.HTML
+	Path, File, Title, Desc, Counter string
+	Trips                            bool
+	Body                             template.HTML
 }
 
 var pages = []page{
-	{Path: "", Title: "Amuse: Small good things for grown-ups", Desc: "Little things to play, share and plan, for grown-ups. Free, with no ads and no sign-up."},
-	{Path: "break", Title: "Five-minute break · Amuse", Desc: "A riddle, an odd fact and a tiny challenge, new every day."},
-	{Path: "sleep", Title: "Can't sleep · Amuse", Desc: "A slow breath and a story where very little happens."},
-	{Path: "two", Title: "Date night · Amuse", Desc: "Questions for two, and a game to see how well you know each other."},
-	{Path: "away", Title: "Need to get away · Amuse", Desc: "Plan a trip anywhere in the world: where to stay, what to search for, and a day-by-day plan.", Trips: true},
+	{Path: "", File: "landing", Title: "Amuse: for kids and grown-ups", Desc: "Little things to learn, play and share. One side for kids, one for grown-ups. Free, with no ads and no sign-up."},
+	{Path: "grownups", File: "home", Title: "Amuse for grown-ups", Desc: "Little things to play, share and plan, for grown-ups. Free, with no ads and no sign-up."},
+	{Path: "grownups/break", File: "break", Title: "Five-minute break · Amuse", Desc: "A riddle, an odd fact and a tiny challenge, new every day."},
+	{Path: "grownups/sleep", File: "sleep", Title: "Can't sleep · Amuse", Desc: "A slow breath and a story where very little happens."},
+	{Path: "grownups/two", File: "two", Title: "Date night · Amuse", Desc: "Questions for two, and a game to see how well you know each other."},
+	{Path: "grownups/away", File: "away", Title: "Need to get away · Amuse", Desc: "Plan a trip anywhere in the world: where to stay, what to search for, and a day-by-day plan.", Trips: true},
 }
 
 func main() {
@@ -32,14 +33,11 @@ func main() {
 		log.Fatal(err)
 	}
 	for _, p := range pages {
-		name := p.Path
 		p.Counter = "/"
-		if name == "" {
-			name = "home"
-		} else {
-			p.Counter += name + "/"
+		if p.Path != "" {
+			p.Counter += p.Path + "/"
 		}
-		body, err := os.ReadFile(filepath.Join("site/pages", name+".html"))
+		body, err := os.ReadFile(filepath.Join("site/pages", p.File+".html"))
 		if err != nil {
 			log.Fatal(err)
 		}

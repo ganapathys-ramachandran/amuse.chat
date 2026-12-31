@@ -1,7 +1,10 @@
 # Amuse
 
-Small good things for grown-ups. No sign-up, no ads, and nothing about you is stored or sent.
-The kids' version is https://kids.amuse.chat.
+No sign-up, no ads, and nothing about you is stored or sent.
+
+- https://amuse.chat: front page with two doors
+- https://amuse.chat/grownups/: small good things for grown-ups
+- https://kids.amuse.chat: the kids' side, in its own repo
 
 - `site/`: page words, layout, styles and scripts
 - `cmd/site`: writes the pages to `dist/`

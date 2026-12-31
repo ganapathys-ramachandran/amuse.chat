@@ -133,7 +133,7 @@ button, summary { -webkit-user-select: none; user-select: none; }
 .kofi { white-space: nowrap; }
 .home h2 { font-size: 1.25rem; margin: 1.75rem 0 .6rem; }
 .home h3 { margin: 0; font-size: 1.1rem; }
-.home .corners.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.home .corners.four, .home .corners.doors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .back { margin: 0 0 1rem; }
 .muted { color: var(--muted); }
 .card { background: var(--card); border: 2px solid var(--edge); border-radius: 16px; padding: 1rem 1.1rem; margin: 0 0 1rem; }
@@ -163,3 +163,5 @@ button, summary { -webkit-user-select: none; user-select: none; }
 .src { font-size: .85rem; margin-top: 2rem; }
 @media (max-width: 30rem) { .brand small { display: none; } .kofi-word { display: none; } }
 @media (max-width: 24rem) { .home .corners.four { grid-template-columns: minmax(0, 1fr); } }
+.doors .corner { padding: 1.6rem 1.3rem; gap: .5rem; } .doors .corner-icon { font-size: 3rem; } .doors .corner-name { font-size: 1.5rem; }
+@media (max-width: 30rem) { .home .corners.doors { grid-template-columns: minmax(0, 1fr); } }
