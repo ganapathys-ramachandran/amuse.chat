@@ -10,6 +10,8 @@ No sign-up, no ads, and nothing about you is stored or sent.
 - `cmd/site`: writes the pages to `dist/`
 - `internal/plan`, `internal/planner`, `cmd/tripswasm`: the trip planner, in Go, run in the browser
 
+Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md). Adding a riddle or a question needs no coding.
+
 ## Work on it
 Needs Go 1.24+.
 
