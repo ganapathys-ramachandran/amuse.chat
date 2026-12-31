@@ -1,0 +1,165 @@
+/* Same look as kids.amuse.chat; the first part is its home page stylesheet. */
+:root {
+  --bg: #fffaf0;
+  --card: #ffffff;
+  --fg: #2b2622;
+  --muted: #6b6159;
+  --accent: #c2410c;
+  --rule: #efdcbc;
+  --edge: #e0a43a;
+  --kofi: #d3302c;
+  --max: 44rem;
+  color-scheme: light dark;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root { --bg: #1b1916; --card: #2c2722; --fg: #f3ede4; --muted: #bdb2a6; --accent: #ff8a4c; --rule: #3d362e; }
+}
+* { box-sizing: border-box; }
+/* The hidden attribute always wins, even over classes like .btn that set display. */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0; background: var(--bg); color: var(--fg); line-height: 1.5; font-size: 1.0625rem;
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+a { color: var(--accent); }
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+.gc-pixel { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+.site-header { border-bottom: 1px solid var(--rule); }
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 0.6rem; padding-bottom: 0.6rem; }
+.brand { margin: 0; display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.2rem; }
+.brand small { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+.logo { font-size: 1.6rem; }
+.kofi { background: var(--kofi); color: #fff; text-decoration: none; font-weight: 700; padding: 0.35em 0.9em; border-radius: 999px; }
+
+.home { padding-top: 1.5rem; padding-bottom: 2rem; }
+.home h1 { margin: 0 0 0.4rem; font-size: 1.7rem; }
+.lead { margin: 0 0 1.25rem; color: var(--muted); }
+.corners { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+@media (min-width: 40rem) { .corners { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.corners > li { display: flex; }
+.corner {
+  flex: 1; display: flex; flex-direction: column; gap: 0.3rem; padding: 0.8rem 0.9rem; border-radius: 16px;
+  background: var(--card); border: 2px solid var(--edge); color: var(--fg); text-decoration: none;
+}
+a.corner:hover { border-color: var(--accent); }
+.corner-icon { font-size: 1.8rem; line-height: 1; }
+.corner-name { font-size: 1.2rem; font-weight: 800; line-height: 1.2; }
+.corner-desc { color: var(--muted); font-size: 0.95rem; flex: 1; }
+.corner-go { font-weight: 700; color: var(--accent); }
+.today-card { margin: 0 0 1rem; }
+.today-card a {
+  display: block; padding: 0.85rem 1.1rem; border-radius: 16px; border: 2px dashed var(--accent);
+  background: var(--card); color: var(--fg); text-decoration: none; line-height: 1.45;
+}
+.today-card a:hover { border-style: solid; }
+.today-card strong { color: var(--accent); margin-right: 0.25rem; }
+.today-card span:last-child { color: var(--muted); }
+/* "What kind of moment is it?": for a parent who knows the moment, not the section */
+.moments h2 { margin: 1.75rem 0 0.75rem; font-size: 1.25rem; }
+.moments ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+@media (min-width: 40rem) { .moments ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.moment {
+  display: flex; align-items: center; gap: 0.6rem; height: 100%; min-height: 3.5rem; padding: 0.5rem 0.7rem; border-radius: 14px;
+  background: var(--card); border: 1px solid var(--rule); color: var(--fg); text-decoration: none; line-height: 1.3;
+}
+.moment:hover { border-color: var(--accent); }
+.moment > span:first-child { font-size: 1.5rem; }
+.moment strong, .moment small { display: block; }
+.moment small { color: var(--muted); font-size: 0.85rem; }
+.moment > span:last-child { min-width: 0; overflow-wrap: anywhere; } /* a word too long for its card breaks, instead of widening the page */
+@media (max-width: 22.5rem) { .moment { gap: 0.4rem; padding-inline: 0.45rem; } .moment > span:first-child { font-size: 1.3rem; } }
+/* What's new: the same cards, with the day they came */
+.to-new { display: inline-block; font-weight: 700; padding: 0.15rem 0; }
+.news time { font-weight: 700; }
+.news summary { display: inline-block; margin: 0.6rem 0; padding: 0.4rem 0.2rem; font-weight: 700; color: var(--accent); cursor: pointer; }
+.news summary::after { content: " ▾"; }
+.news details[open] summary::after { content: " ▴"; }
+.corner.soon { border-style: dashed; border-color: var(--rule); }
+.corner.soon .corner-name, .corner.soon .corner-go { color: var(--muted); }
+
+.site-footer { padding-bottom: 1.5rem; color: var(--muted); font-size: 0.85rem; text-align: center; }
+.copyright { font-size: 0.8rem; }
+
+/* "Buy me a coffee" stays on one line */
+.kofi { white-space: nowrap; }
+
+/* When the site was last published; empty in a page opened from the folder */
+.updated { margin: -0.3rem 0 0.7rem; color: var(--muted); font-size: 0.85rem; }
+.updated:empty { display: none; }
+/* "👀 N visits and counting" (hidden until the total arrives) */
+.visits { display: flex; justify-content: center; align-items: center; gap: 0.4rem; margin: 1rem 0 0.5rem; font-size: 0.9rem; color: var(--muted); }
+.visits[hidden] { display: none; }
+
+/* Emoji next to a word ("🧹 Clear", "Steer with ⬅️ ➡️"): this rounded font's space is very thin, so spaces get a
+   little more room everywhere, and a bit more in buttons. */
+body { word-spacing: 0.06em; }
+.btn { word-spacing: 0.14em; }
+
+/* A big screen (a car, a tablet on its side, a computer): everything a bit bigger, easier to read and tap from a seat */
+@media screen and (min-width: 62rem) and (min-height: 40rem) { html { font-size: 118.75%; } }
+/* end of the big screen */
+
+/* A narrow phone, or wide letters: the name gives way to the button beside it, so no page slides sideways (tests/test_narrow.py) */
+.brand, .brand > span:last-child { min-width: 0; }
+.brand small { overflow-wrap: anywhere; }
+.header-row .kofi { flex: none; }
+@media (max-width: 22.5rem) {
+  .header-row { gap: 0.4rem; }
+  .header-row .brand { gap: 0.35rem; }
+  .header-row .brand small { font-size: 0.7rem; }
+  .header-row .kofi { font-size: 0.75rem; padding: 0.3em 0.7em; }
+}
+@media screen and (max-width: 18rem) { /* letters set to 150% or more: the button may go under the name, the sections take two rows, and the header scrolls away */
+  .site-header { position: static; }
+  .header-row, .sections { flex-wrap: wrap; }
+  .sections a { flex-basis: 22%; } /* four, then three */
+}
+/* end of the narrow phone */
+/* Letters twice as big: one corner in a row */
+@media (max-width: 14rem) { .corners, .moments ul { grid-template-columns: minmax(0, 1fr); } }
+
+/* Two quick taps are two taps, never a zoom (an iPhone does that); pinching still zooms */
+a, button, summary { touch-action: manipulation; }
+/* ... and never pick out the words on a button */
+button, summary { -webkit-user-select: none; user-select: none; }
+
+/* amuse.chat */
+.brand a { color: inherit; text-decoration: none; display: flex; align-items: center; gap: .5rem; }
+.header-links { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.kids-link { border: 2px solid var(--edge); border-radius: 999px; padding: .25em .8em; font-weight: 700; text-decoration: none; color: var(--fg); background: var(--card); white-space: nowrap; }
+.kofi { white-space: nowrap; }
+.home h2 { font-size: 1.25rem; margin: 1.75rem 0 .6rem; }
+.home h3 { margin: 0; font-size: 1.1rem; }
+.home .corners.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.back { margin: 0 0 1rem; }
+.muted { color: var(--muted); }
+.card { background: var(--card); border: 2px solid var(--edge); border-radius: 16px; padding: 1rem 1.1rem; margin: 0 0 1rem; }
+.card h2 { margin-top: 0; }
+.deck { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.deck > li { font-size: 1.2rem; }
+.deck summary { cursor: pointer; font-size: 1rem; font-weight: 700; color: var(--accent); padding: .6rem 0; }
+.btn { font: inherit; font-weight: 700; min-height: 44px; padding: .5em 1.2em; margin-top: .8rem; border: 0; border-radius: 999px; background: #c2410c; color: #fff; cursor: pointer; }
+.story { max-width: 34rem; font-size: 1.15rem; line-height: 1.8; }
+.breath { display: grid; place-items: center; min-height: 230px; }
+.breath-dot { width: 90px; height: 90px; border-radius: 50%; background: var(--edge); animation: breathe 10s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 40% { transform: scale(2.2); } }
+@media (prefers-reduced-motion: reduce) { .breath-dot { animation: none; } }
+.trip { display: grid; gap: 1.3rem; background: var(--card); border: 2px solid var(--edge); border-radius: 16px; padding: 1.1rem; }
+.trip fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); align-items: end; }
+.trip legend { font-weight: 800; padding: 0; margin-bottom: .5rem; }
+.trip label { display: grid; gap: .25rem; font-size: .9rem; min-width: 0; }
+.trip input, .trip select { font: inherit; width: 100%; min-width: 0; min-height: 44px; padding: .4rem .6rem; border-radius: 10px; border: 1px solid var(--muted); background: var(--bg); color: var(--fg); }
+.error { color: var(--accent); font-weight: 700; }
+.areas, .days { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; gap: .8rem; }
+.areas li { display: grid; gap: .5rem; background: var(--card); border: 2px solid var(--edge); border-radius: 16px; padding: 1rem 1.1rem; }
+.areas p, .days p { margin: 0; }
+.top { display: flex; justify-content: space-between; gap: 1rem; } .sum { text-align: right; } .total { font-size: 1.3rem; font-weight: 800; }
+.fit { color: var(--accent); font-weight: 700; }
+.search { display: grid; gap: .4rem; border-top: 1px solid var(--rule); padding-top: .6rem; overflow-wrap: anywhere; }
+.days li { display: grid; grid-template-columns: 6.5rem 1fr; gap: .7rem; border-top: 1px solid var(--rule); padding: .8rem 0; }
+.src { font-size: .85rem; margin-top: 2rem; }
+@media (max-width: 30rem) { .brand small { display: none; } .kofi-word { display: none; } }
+@media (max-width: 24rem) { .home .corners.four { grid-template-columns: minmax(0, 1fr); } }

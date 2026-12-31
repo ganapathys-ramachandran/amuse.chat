@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'{{if .Trips}} 'wasm-unsafe-eval'{{end}}; style-src 'self'; img-src 'self' data: https://amusechat.goatcounter.com; base-uri 'none'; connect-src {{if .Trips}}'self' {{end}}https://amusechat.goatcounter.com/counter/TOTAL.json; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#fffaf0">
+  <title>{{.Title}}</title>
+  <meta name="description" content="{{.Desc}}">
+  <link rel="icon" href="/icon.svg">
+  <meta name="author" content="Ganapathy Subramanian Ramachandran">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/js/visits.js" defer></script>
+  <script src="/js/deck.js" defer></script>
+  {{if .Trips}}<script src="/js/wasm_exec.js" defer></script>
+  <script src="/js/trips.js" defer></script>{{end}}
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <p class="brand"><a href="/"><span class="logo" aria-hidden="true">🍽️</span> <span>Amuse <small>for grown-ups</small></span></a></p>
+      <div class="header-links">
+        <a class="kids-link" href="https://kids.amuse.chat/"><span aria-hidden="true">🧒</span> Kids</a>
+        <a class="kofi" href="https://ko-fi.com/ganapathy" target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee"><span aria-hidden="true">☕</span><span class="kofi-word"> Buy me a coffee</span></a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap home" id="main">
+{{if .Path}}    <p class="back"><a href="/">← All moments</a></p>
+{{end}}{{.Body}}  </main>
+  <footer class="wrap site-footer">
+    <p class="visits" hidden><span aria-hidden="true">👀</span> <span><strong class="visit-count"></strong> visits across Amuse and counting</span></p>
+    <p>Free, no ads, no sign-up, and nothing about you is stored or sent. The only thing we keep is a count of visits.</p>
+    <p class="copyright">© 2026 <a href="https://www.ganapathy.xyz" target="_blank" rel="noopener noreferrer">Ganapathy Subramanian Ramachandran</a>. Code: MIT. Words: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>
+  </footer>
+  <!-- Visit counter, as on kids.amuse.chat: one fixed, no-cookie request per page load, with no referrer. -->
+  <img class="gc-pixel" src="https://amusechat.goatcounter.com/count?p={{.Counter}}" alt="" width="1" height="1" referrerpolicy="no-referrer">
+</body>
+</html>

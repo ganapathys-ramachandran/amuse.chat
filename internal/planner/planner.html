@@ -1,0 +1,49 @@
+<form id="trip-form" class="trip">
+<fieldset><legend>The trip</legend>
+<label>Destination, anywhere<input name="to" id="to" list="places" value="{{.V.to}}" placeholder="City, region or country" autocomplete="off" maxlength="200" required><datalist id="places"></datalist></label>
+<label>Arriving on<input type="date" name="date" value="{{.V.date}}" min="{{.Today}}" max="{{.Last}}" required></label>
+<label>Nights<input type="number" name="nights" value="{{.V.nights}}" min="1" max="10" required></label>
+<label>Flying from (US cities)<select name="from"><option value="">Not flying, or outside the US</option>{{range .Data.Origins}}<option value="{{.}}"{{if eq . $.V.from}} selected{{end}}>{{.}}</option>{{end}}</select></label>
+</fieldset>
+<fieldset><legend>Who is going</legend>
+<label>Adults<input type="number" name="adults" value="{{.V.adults}}" min="1" max="6" required></label>
+<label>Kids<input type="number" name="kids" value="{{.V.kids}}" min="0" max="6" required></label>
+<label>Kids' ages, if any<select name="age">{{range .Ages}}<option value="{{.Key}}"{{if eq .Key $.V.age}} selected{{end}}>{{.Label}}</option>{{end}}</select></label>
+</fieldset>
+<fieldset><legend>What matters to you</legend>
+<label>Location<select name="location">{{range .Locations}}<option value="{{.Key}}"{{if eq .Key $.V.location}} selected{{end}}>{{.Label}}</option>{{end}}</select></label>
+<label>Place to stay<select name="stay">{{range .Stays}}<option value="{{.Key}}"{{if eq .Key $.V.stay}} selected{{end}}>{{.Label}}</option>{{end}}</select></label>
+<label>Food<select name="food">{{range .Foods}}<option value="{{.Key}}"{{if eq .Key $.V.food}} selected{{end}}>{{.Label}}</option>{{end}}</select></label>
+</fieldset>
+<fieldset><legend>Your prices in US dollars (optional)</legend>
+<label>Hotel, per room per night<input type="number" name="hotel" value="{{.V.hotel}}" min="0" max="100000"></label>
+<label>Food, per adult per day<input type="number" name="meal" value="{{.V.meal}}" min="0" max="100000"></label>
+<label>Flights, per person round trip<input type="number" name="flight" value="{{.V.flight}}" min="0" max="100000"></label>
+</fieldset>
+<button class="btn">Plan the trip</button>
+</form>
+{{if .Error}}<p class="error" role="alert">{{.Error}}</p>{{end}}
+{{with .Plan}}
+<h2>Where to stay in {{.Name}}</h2>
+<p class="muted">{{.Rooms}} room{{if gt .Rooms 1}}s{{end}}.
+{{if .Flights}}Totals include {{money .Flights}} for flights{{if .OneWay}} (US average of {{money .OneWay}} each way per person){{end}}.{{else if .NoFare}}No public average fare exists for this route. Add your own flight price to include it.{{else}}Totals don't include travel to get there.{{end}}</p>
+{{if and .Curated (not (index .Choices 0).Match)}}<p class="muted">No area here is a close match for your location choice, so these are sorted by cost.</p>{{end}}
+{{if not (index .Choices 0).Priced}}<p><strong>No public prices for this trip.</strong> Add your own prices above to see a total.</p>{{end}}
+{{if not .Curated}}<p class="muted">These areas were picked by distance and size, so check that they suit you.</p>{{end}}
+<ol class="areas">{{range .Choices}}<li>
+<div class="top"><div><h3>{{.City}}</h3><p class="muted">{{if .Zip}}Postal code {{.Zip}} · {{end}}{{.County}}</p></div><div class="sum">{{if .Priced}}<p class="total">{{money .Total}}</p>{{end}}{{if .Match}}<p class="fit">Fits your location choice</p>{{end}}</div></div>
+<p>{{.Note}}</p>
+{{if .Priced}}<p class="muted">Hotel {{money .Hotel}} (about {{money .Nightly}} a night) · Food {{money .Meals}}</p>{{end}}
+<div class="search"><p><strong>Search for a stay:</strong> “{{.StaySearch}}”</p><p><strong>Search for food:</strong> “{{.FoodSearch}}”</p></div>
+</li>{{end}}</ol>
+<h2>Day by day</h2>
+<p class="muted">Based on staying in {{(index .Choices 0).City}}.</p>
+<ol class="days">{{range .Days}}<li><strong>{{.Date.Format "Mon, Jan 2"}}</strong><div><h3>{{.Title}}</h3><p>{{.Morning}}</p><p class="muted">{{.Evening}}</p></div></li>{{end}}</ol>
+{{end}}
+<div class="src muted">
+<p><strong>About the numbers.</strong> These are planning estimates, not quotes. They leave out hotel tax, tickets, bags, car rental and gas.</p>
+<p>US hotel and food: <a href="https://www.gsa.gov/travel/per-diem-rates/per-diem-rate-files">GSA travel rates by ZIP code</a>, October 2026 to September 2027. These are limits for government travelers, so real prices can be higher. Kids' food is counted at half the adult rate.</p>
+<p>Outside the US, totals use only the prices you enter. Your prices also replace the US figures.</p>
+<p>US flights: <a href="https://data.transportation.gov/d/yj5y-b2ir">US Department of Transportation average fares</a>, April to June 2026. Prices for your dates will differ.</p>
+<p>Cities and postal codes: <a href="https://www.geonames.org/">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Postal codes are approximate and shown only where we have a close match.</p>
+</div>

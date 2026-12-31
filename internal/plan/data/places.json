@@ -1,0 +1,405 @@
+[
+ {
+  "id": "4167147",
+  "name": "Orlando, FL",
+  "market": "Orlando, FL",
+  "areas": [
+   {
+    "city": "Lake Buena Vista",
+    "zip": "32830",
+    "tags": [
+     "sights"
+    ],
+    "note": "Closest to the big theme parks, so less driving with tired kids."
+   },
+   {
+    "city": "Kissimmee",
+    "zip": "34747",
+    "county": "Osceola County, FL",
+    "tags": [
+     "sights",
+     "quiet"
+    ],
+    "note": "Many larger family rentals a short drive from the parks."
+   },
+   {
+    "city": "Winter Garden",
+    "zip": "34787",
+    "tags": [
+     "quiet",
+     "walkable"
+    ],
+    "note": "Small-town center with a bike trail, away from the crowds."
+   }
+  ]
+ },
+ {
+  "id": "5391811",
+  "name": "San Diego, CA",
+  "market": "San Diego, CA",
+  "areas": [
+   {
+    "city": "San Diego (Mission Bay)",
+    "zip": "92109",
+    "tags": [
+     "beach",
+     "sights"
+    ],
+    "note": "Calm bay water for small kids and ocean beaches nearby."
+   },
+   {
+    "city": "San Diego (Downtown)",
+    "zip": "92101",
+    "tags": [
+     "walkable",
+     "sights"
+    ],
+    "note": "Waterfront, transit and the main city park close by."
+   },
+   {
+    "city": "Carlsbad",
+    "zip": "92008",
+    "tags": [
+     "beach",
+     "quiet"
+    ],
+    "note": "Slower-paced beach town north of the city."
+   }
+  ]
+ },
+ {
+  "id": "4887398",
+  "name": "Chicago, IL",
+  "market": "Chicago, IL",
+  "areas": [
+   {
+    "city": "Chicago (Near North)",
+    "zip": "60611",
+    "tags": [
+     "sights",
+     "walkable"
+    ],
+    "note": "Lakefront and many of the main sights on foot."
+   },
+   {
+    "city": "Chicago (Lincoln Park)",
+    "zip": "60614",
+    "tags": [
+     "quiet",
+     "walkable"
+    ],
+    "note": "Residential streets beside a large lakefront park."
+   },
+   {
+    "city": "Evanston",
+    "zip": "60201",
+    "tags": [
+     "quiet",
+     "beach"
+    ],
+    "note": "Lake beaches and a train ride into the city."
+   }
+  ]
+ },
+ {
+  "id": "4140963",
+  "name": "Washington, DC",
+  "market": "Washington, DC (Metropolitan Area)",
+  "areas": [
+   {
+    "city": "Washington (Southwest)",
+    "zip": "20024",
+    "tags": [
+     "sights",
+     "walkable"
+    ],
+    "note": "Near the National Mall and its free public museums."
+   },
+   {
+    "city": "Arlington",
+    "zip": "22202",
+    "tags": [
+     "quiet"
+    ],
+    "note": "Across the river, with a short Metro ride to the museums."
+   },
+   {
+    "city": "Silver Spring",
+    "zip": "20910",
+    "tags": [
+     "quiet",
+     "walkable"
+    ],
+    "note": "Walkable suburb on the Metro."
+   }
+  ]
+ },
+ {
+  "id": "4335045",
+  "name": "New Orleans, LA",
+  "market": "New Orleans, LA",
+  "areas": [
+   {
+    "city": "New Orleans (Central)",
+    "zip": "70130",
+    "tags": [
+     "sights",
+     "walkable"
+    ],
+    "note": "Streetcars and riverfront within easy reach. Can be loud at night."
+   },
+   {
+    "city": "New Orleans (Uptown)",
+    "zip": "70118",
+    "tags": [
+     "quiet",
+     "nature"
+    ],
+    "note": "Shady residential area around a large park."
+   },
+   {
+    "city": "Metairie",
+    "zip": "70002",
+    "tags": [
+     "quiet"
+    ],
+    "note": "Suburban base that is easier with a car."
+   }
+  ]
+ },
+ {
+  "id": "5419384",
+  "name": "Denver, CO",
+  "market": "Denver, CO",
+  "areas": [
+   {
+    "city": "Denver (Downtown)",
+    "zip": "80202",
+    "tags": [
+     "walkable",
+     "sights"
+    ],
+    "note": "Central, with trains to the airport."
+   },
+   {
+    "city": "Golden",
+    "zip": "80401",
+    "tags": [
+     "nature",
+     "quiet"
+    ],
+    "note": "Foothill trails and a creek path."
+   },
+   {
+    "city": "Boulder",
+    "zip": "80302",
+    "tags": [
+     "nature",
+     "walkable"
+    ],
+    "note": "Easy mountain walks close to the town center."
+   }
+  ]
+ },
+ {
+  "id": "4930956",
+  "name": "Boston, MA",
+  "market": "Boston, MA (Metropolitan Area)",
+  "areas": [
+   {
+    "city": "Boston (Back Bay)",
+    "zip": "02116",
+    "tags": [
+     "sights",
+     "walkable"
+    ],
+    "note": "Next to the public gardens and central transit."
+   },
+   {
+    "city": "Cambridge",
+    "zip": "02138",
+    "tags": [
+     "walkable"
+    ],
+    "note": "University neighborhood with direct subway access."
+   },
+   {
+    "city": "Quincy",
+    "zip": "02169",
+    "tags": [
+     "quiet",
+     "beach"
+    ],
+    "note": "Coastal city on the subway line."
+   }
+  ]
+ },
+ {
+  "id": "5809844",
+  "name": "Seattle, WA",
+  "market": "Seattle, WA",
+  "areas": [
+   {
+    "city": "Seattle (Lower Queen Anne)",
+    "zip": "98109",
+    "tags": [
+     "sights",
+     "walkable"
+    ],
+    "note": "Beside the city's main museum and fountain campus."
+   },
+   {
+    "city": "Bellevue",
+    "zip": "98004",
+    "tags": [
+     "quiet",
+     "walkable"
+    ],
+    "note": "Calmer center with lakeside parks."
+   },
+   {
+    "city": "Tacoma",
+    "zip": "98407",
+    "tags": [
+     "nature",
+     "quiet"
+    ],
+    "note": "Near a very large waterfront forest park."
+   }
+  ]
+ },
+ {
+  "id": "4726206",
+  "name": "San Antonio, TX",
+  "market": "San Antonio, TX",
+  "areas": [
+   {
+    "city": "San Antonio (Downtown)",
+    "zip": "78205",
+    "tags": [
+     "sights",
+     "walkable"
+    ],
+    "note": "Historic center and river paths on foot."
+   },
+   {
+    "city": "San Antonio (Alamo Heights)",
+    "zip": "78209",
+    "tags": [
+     "quiet"
+    ],
+    "note": "Residential, near a large city park."
+   },
+   {
+    "city": "New Braunfels",
+    "zip": "78130",
+    "county": "Comal County, TX",
+    "tags": [
+     "nature",
+     "quiet"
+    ],
+    "note": "River swimming in summer, between two cities."
+   }
+  ]
+ },
+ {
+  "id": "4174757",
+  "name": "Tampa Bay, FL",
+  "market": "Tampa, FL (Metropolitan Area)",
+  "areas": [
+   {
+    "city": "Clearwater Beach",
+    "zip": "33767",
+    "tags": [
+     "beach"
+    ],
+    "note": "Wide sandy beach with shallow water."
+   },
+   {
+    "city": "St. Petersburg",
+    "zip": "33701",
+    "tags": [
+     "walkable",
+     "sights"
+    ],
+    "note": "Waterfront parks and museums."
+   },
+   {
+    "city": "Tampa (Downtown)",
+    "zip": "33602",
+    "tags": [
+     "walkable",
+     "sights"
+    ],
+    "note": "Riverwalk with playgrounds."
+   }
+  ]
+ },
+ {
+  "id": "5128581",
+  "name": "New York City, NY",
+  "market": "New York City, NY (Metropolitan Area)",
+  "areas": [
+   {
+    "city": "New York (Upper West Side)",
+    "zip": "10024",
+    "tags": [
+     "sights",
+     "walkable",
+     "quiet"
+    ],
+    "note": "Between two large parks, with many playgrounds."
+   },
+   {
+    "city": "Brooklyn",
+    "zip": "11201",
+    "tags": [
+     "walkable"
+    ],
+    "note": "Waterfront park and quick trains to Manhattan."
+   },
+   {
+    "city": "Long Island City",
+    "zip": "11101",
+    "tags": [
+     "quiet"
+    ],
+    "note": "One or two subway stops from Midtown."
+   }
+  ]
+ },
+ {
+  "id": "4560349",
+  "name": "Philadelphia, PA",
+  "market": "Philadelphia, PA",
+  "areas": [
+   {
+    "city": "Philadelphia (Old City)",
+    "zip": "19106",
+    "tags": [
+     "sights",
+     "walkable"
+    ],
+    "note": "The historic sights are on foot."
+   },
+   {
+    "city": "Philadelphia (Fairmount)",
+    "zip": "19130",
+    "tags": [
+     "quiet",
+     "walkable"
+    ],
+    "note": "Residential, near the museums and river trail."
+   },
+   {
+    "city": "King of Prussia",
+    "zip": "19406",
+    "tags": [
+     "nature",
+     "quiet"
+    ],
+    "note": "Suburban base near a large national park."
+   }
+  ]
+ }
+]
