@@ -7,12 +7,15 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+
+	"github.com/ganapathys-ramachandran/amuse.chat/internal/days"
 )
 
 type page struct {
 	Path, File, Title, Desc, Counter string
-	Trips                            bool
+	Days                             bool
 	Body                             template.HTML
+	Cities                           []days.City
 }
 
 var pages = []page{
@@ -21,11 +24,15 @@ var pages = []page{
 	{Path: "break", File: "break", Title: "Five-minute break · Amuse", Desc: "A riddle, an odd fact and a tiny challenge, new every day."},
 	{Path: "sleep", File: "sleep", Title: "Can't sleep · Amuse", Desc: "A slow breath and a story where very little happens."},
 	{Path: "two", File: "two", Title: "Date night · Amuse", Desc: "Questions for two, and a game to see how well you know each other."},
-	{Path: "away", File: "away", Title: "Need to get away · Amuse", Desc: "Plan a trip anywhere in the world: where to stay, what to search for, and a day-by-day plan.", Trips: true},
+	{Path: "away", File: "away", Title: "A day or a weekend away · Amuse", Desc: "One good day, or two, in a city you pick: where to go from morning to evening, with no form to fill in.", Days: true},
 }
 
 func main() {
 	layout := template.Must(template.ParseFiles("site/layout.html"))
+	cities, err := days.Load(os.DirFS("site"), "cities") // before anything is written, so a mistake in a city leaves the last build alone
+	if err != nil {
+		log.Fatal("site/cities/", err)
+	}
 	if err := os.RemoveAll("dist"); err != nil {
 		log.Fatal(err)
 	}
@@ -37,11 +44,18 @@ func main() {
 		if p.Path != "" {
 			p.Counter += p.Path + "/"
 		}
-		body, err := os.ReadFile(filepath.Join("site/pages", p.File+".html"))
+		if p.Days {
+			p.Cities = cities
+		}
+		body, err := template.ParseFiles(filepath.Join("site/pages", p.File+".html"))
 		if err != nil {
 			log.Fatal(err)
 		}
-		p.Body = template.HTML(body)
+		var inner bytes.Buffer
+		if err := body.Execute(&inner, p); err != nil {
+			log.Fatal(err)
+		}
+		p.Body = template.HTML(inner.String()) // our own page, already escaped by the line above
 		var b bytes.Buffer
 		if err := layout.Execute(&b, p); err != nil {
 			log.Fatal(err)

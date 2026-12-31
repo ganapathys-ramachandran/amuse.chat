@@ -12,15 +12,32 @@ You can do this on GitHub with the pencil button.
 |---|---|
 | A riddle, an odd fact or a tiny challenge | `site/pages/break.html` |
 | A question for two | `site/pages/two.html` |
+| A city, for a day or a weekend | a new file in `site/cities/` (below) |
 
 Each one is a single `<li>…</li>` line. Copy a line, change the words, and it joins the daily rotation.
 For a riddle, keep the `<details>` part around the answer. For a fact, put a link to your source in the pull request.
+
+## Add a city (no coding, 20 minutes)
+
+1. Copy any file in `site/cities/`, such as `chennai.md`, and name it after your city: `mexico-city.md`.
+2. Change the words. The first line is an emoji and the city. Then come two days, a big one and a slow one, each with
+   the same six lines: Morning, Lunch, Afternoon, Evening, Rain and Kids. Keep each line under 230 letters.
+3. Send a pull request. The page, the button and "Surprise me" pick up your city by themselves, and the checks tell you
+   which line to mend if something is missing.
+
+Write about places you know: public sights, parks, markets and museums, in an order that makes sense on foot. Food is
+vegetarian. Check closing days on the official site, and put those links in the pull request.
+
+## Add a quick game (a little JavaScript)
+
+Each game is one function in `GAMES` in `site/static/js/quickgame.js`: a title, a board and what a tap does, with no page
+code. No clock, no losing. Add how to win it to `tests/quickgame.test.js`. The same file is used on
+[kids.amuse.chat](https://github.com/ganapathys-ramachandran/kids.amuse.chat), so send it there too.
 
 ## Other ways to help
 
 - Fix a typo, an unclear sentence or a wrong fact.
 - Suggest a new moment, such as "friends are over" or "rough day".
-- Improve the trip planner: hand-written destinations are in `internal/plan/data/places.json`.
 - Make it easier to use with a screen reader, a keyboard or a small phone.
 - Report a bug: what you did, what you expected and what happened.
 
@@ -29,7 +46,7 @@ For a riddle, keep the `<details>` part around the answer. For a fact, put a lin
 - **Safe for a child to see.** It's written for grown-ups, but the kids' side is one tap away.
 - **Your own words.** Don't copy text, pictures or lyrics.
 - **Private.** No ads, sign-ups, tracking or third-party scripts. Don't store or send what people type.
-- **No businesses named** in trip plans.
+- **No businesses named** in the day plans, except public sights, museums and markets.
 
 ## Try it on your computer
 
@@ -38,5 +55,5 @@ Needs Go 1.24 or newer.
     ./tools/build.sh && python3 -m http.server -d dist 8080
     go vet ./... && go test ./...
 
-Every pull request is built and tested automatically. By contributing, you agree to share code under the MIT
-license and words under CC BY 4.0. Add yourself to [CONTRIBUTORS.md](CONTRIBUTORS.md) in the same pull request.
+Every pull request is built and tested automatically. By contributing, you agree to share code under the
+[MIT license](LICENSE) and words under [CC BY 4.0](LICENSE-CONTENT.md), so anyone may copy them with credit. Add yourself to [CONTRIBUTORS.md](CONTRIBUTORS.md) in the same pull request.

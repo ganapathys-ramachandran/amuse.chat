@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'{{if .Trips}} 'wasm-unsafe-eval'{{end}}; style-src 'self'; img-src 'self' data: https://amusegrownups.goatcounter.com; base-uri 'none'; connect-src {{if .Trips}}'self' {{end}}https://amusegrownups.goatcounter.com/counter/TOTAL.json; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://amusegrownups.goatcounter.com; base-uri 'none'; connect-src https://amusegrownups.goatcounter.com/counter/TOTAL.json; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#fffaf0">
   <title>{{.Title}}</title>
@@ -13,9 +13,9 @@
   <link rel="stylesheet" href="/styles.css">
   <script src="/js/visits.js" defer></script>
   <script src="/js/deck.js" defer></script>{{if not .Path}}
-  <script src="/js/newyear.js" defer></script>{{end}}
-  {{if .Trips}}<script src="/js/wasm_exec.js" defer></script>
-  <script src="/js/trips.js" defer></script>{{end}}
+  <script src="/js/newyear.js" defer></script>
+  <script src="/js/quickgame.js" defer></script>{{end}}
+  {{if .Days}}<script src="/js/days.js" defer></script>{{end}}
 </head>
 <body>
   <header class="site-header">
@@ -34,7 +34,7 @@
   <footer class="wrap site-footer">
     <p class="visits" hidden><span aria-hidden="true">👀</span> <span><strong class="visit-count"></strong> visits and counting</span></p>
     <p>Free, no ads, no sign-up, and nothing about you is stored or sent. The only thing we keep is a count of visits.</p>
-    <p class="copyright">© 2026 <a href="https://www.ganapathy.xyz" target="_blank" rel="noopener noreferrer">Ganapathy Subramanian Ramachandran</a>. Code: MIT. Words: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Want to make it better? <a href="https://github.com/ganapathys-ramachandran/amuse.chat" target="_blank" rel="noopener noreferrer">Suggest a change on GitHub</a>. Everyone who helps is thanked in <a href="https://github.com/ganapathys-ramachandran/amuse.chat/blob/main/CONTRIBUTORS.md" target="_blank" rel="noopener noreferrer">CONTRIBUTORS</a>.</p>
+    <p class="copyright">© 2026 <a href="https://www.ganapathy.xyz" target="_blank" rel="noopener noreferrer">Ganapathy Subramanian Ramachandran</a>. You're welcome to copy it, with credit and a link back. Code: <a href="https://github.com/ganapathys-ramachandran/amuse.chat/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>. Words: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Want to make it better? <a href="https://github.com/ganapathys-ramachandran/amuse.chat" target="_blank" rel="noopener noreferrer">Suggest a change on GitHub</a>. Everyone who helps is thanked in <a href="https://github.com/ganapathys-ramachandran/amuse.chat/blob/main/CONTRIBUTORS.md" target="_blank" rel="noopener noreferrer">CONTRIBUTORS</a>.</p>
   </footer>
   <!-- Visit counter, as on kids.amuse.chat: one fixed, no-cookie request per page load, with no referrer. -->
   <img class="gc-pixel" src="https://amusegrownups.goatcounter.com/count?p={{.Counter}}" alt="" width="1" height="1" referrerpolicy="no-referrer">
