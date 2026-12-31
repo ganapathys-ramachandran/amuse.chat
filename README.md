@@ -15,6 +15,11 @@ Needs Go 1.24+.
 
 Pushing to `main` tests, builds and deploys to GitHub Pages.
 
+## Visit counter
+Visits go to https://amusegrownups.goatcounter.com, separate from the kids site. To rename it, change
+`site/layout.html` and `site/static/js/visits.js`. The footer total needs "Allow adding visitor counts on
+your website" turned on in GoatCounter's settings.
+
 ## Trip data
 - `cities.tsv`: GeoNames, CC BY 4.0. Keep the credit on the page.
 - `us_rates.csv`, `rates.csv`: GSA FY2027 rates, US only, through September 30, 2027.

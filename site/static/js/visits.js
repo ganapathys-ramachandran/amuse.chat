@@ -1,11 +1,11 @@
-// Shared by every part (study, music, games, home). Visit total for the footer, like blog.ganapathy.xyz: "👀 1,234 visits and counting".
-// One GET of a fixed, public URL (GoatCounter's total for the whole amusechat site). Nothing about
+// Shared by every page. Visit total for the footer, like blog.ganapathy.xyz: "👀 1,234 visits and counting".
+// One GET of a fixed, public URL (GoatCounter's total for the whole amusegrownups site, separate from the kids one). Nothing about
 // the visitor goes with it: no cookies, no referrer, nothing added to the URL. The CSP allows this one
 // URL and nothing else. Without JavaScript, or if the request fails, the line simply stays hidden.
 (function (root) {
   "use strict";
 
-  const TOTAL_URL = "https://amusechat.goatcounter.com/counter/TOTAL.json";
+  const TOTAL_URL = "https://amusegrownups.goatcounter.com/counter/TOTAL.json";
   const OPTIONS = Object.freeze({ method: "GET", credentials: "omit", referrerPolicy: "no-referrer" });
 
   // GoatCounter sends counts as strings, sometimes with separators ("1,234" or "1 234").

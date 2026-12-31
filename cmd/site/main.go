@@ -33,8 +33,7 @@ func main() {
 	}
 	for _, p := range pages {
 		name := p.Path
-		// Kids pages count as "/..." in the same GoatCounter site, so these get their own prefix.
-		p.Counter = "/grownups/"
+		p.Counter = "/"
 		if name == "" {
 			name = "home"
 		} else {
