@@ -1,4 +1,6 @@
 # 🛕 Chennai
+Country: India
+Continent: Asia
 
 ## Coffee, temple, sea
 Morning: Marina Beach at sunrise, then idli and filter coffee.
@@ -15,3 +17,11 @@ Afternoon: The huge carved rock called Arjuna's Penance, and Krishna's Butterbal
 Evening: The beach beside the temple, then the coast road home.
 Rain: Start with the carved caves. They have roofs.
 Kids: Everyone tries to push the Butterball. Take the photo.
+
+## Old lanes by the sea
+Morning: Triplicane's old lanes and the Parthasarathy temple, before it shuts around midday.
+Lunch: Sambar rice, curd rice and a tall buttermilk.
+Afternoon: San Thome Basilica, white and very tall. The sea is a street or two behind it.
+Evening: The Ashtalakshmi temple at Besant Nagar, right beside the waves.
+Rain: The Birla Planetarium in Kotturpuram. Look up the show times first.
+Kids: The Ashtalakshmi temple climbs up in levels. Count the steps on the way.

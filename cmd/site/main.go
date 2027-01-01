@@ -13,9 +13,11 @@ import (
 
 type page struct {
 	Path, File, Title, Desc, Counter string
-	Days                             bool
+	Script                           string // of its own, in site/static/js
 	Body                             template.HTML
 	Cities                           []days.City
+	Continents, Labels               []string
+	MaxWords                         int
 }
 
 var pages = []page{
@@ -24,7 +26,9 @@ var pages = []page{
 	{Path: "break", File: "break", Title: "Five-minute break · Amuse", Desc: "A riddle, an odd fact and a tiny challenge, new every day."},
 	{Path: "sleep", File: "sleep", Title: "Can't sleep · Amuse", Desc: "A slow breath and a story where very little happens."},
 	{Path: "two", File: "two", Title: "Date night · Amuse", Desc: "Questions for two, and a game to see how well you know each other."},
-	{Path: "away", File: "away", Title: "A day or a weekend away · Amuse", Desc: "One good day, or two, in a city you pick: where to go from morning to evening, with no form to fill in.", Days: true},
+	{Path: "away", File: "away", Title: "A day or a weekend away · Amuse", Desc: "One good day, or two, in a city you pick: where to go from morning to evening, by continent and country.", Script: "days"},
+	{Path: "play", File: "play", Title: "Play a while · Amuse", Desc: "Small games for grown-ups, alone or with friends: what time is it there, sort the sixteen, crack the fruit code and don't say it.", Script: "play"},
+	{Path: "away/add", File: "add", Title: "Add your own city · Amuse", Desc: "Write a good day in a city you love, keep it as a link, and share it with friends or with everyone.", Script: "mycity"},
 }
 
 func main() {
@@ -44,9 +48,7 @@ func main() {
 		if p.Path != "" {
 			p.Counter += p.Path + "/"
 		}
-		if p.Days {
-			p.Cities = cities
-		}
+		p.Cities, p.Continents, p.Labels, p.MaxWords = cities, days.Continents, days.Labels, days.MaxWords
 		body, err := template.ParseFiles(filepath.Join("site/pages", p.File+".html"))
 		if err != nil {
 			log.Fatal(err)

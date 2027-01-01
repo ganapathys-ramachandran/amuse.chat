@@ -1,4 +1,6 @@
 # 🏛️ Rome
+Country: Italy
+Continent: Europe
 
 ## Two thousand years on foot
 Morning: The Colosseum and the Forum, with a time booked, as early as you can.
@@ -15,3 +17,11 @@ Afternoon: The Villa Borghese gardens, and a rowing boat on the little lake.
 Evening: The Pincio terrace, for sunset over the rooftops.
 Rain: The Borghese Gallery. You must book ahead, and it's closed on Mondays.
 Kids: The old stones are very bumpy. Small cyclists do better on foot.
+
+## Across the river
+Morning: Trastevere while it's still asleep, and the gold mosaics in its church of Santa Maria.
+Lunch: Cacio e pepe: pasta with cheese and pepper, and nothing to add.
+Afternoon: Up the Janiculum hill, for all the domes at once.
+Evening: The Orange Garden on the Aventine hill, for sunset. Then look through the famous keyhole nearby.
+Rain: The Centrale Montemartini: ancient statues among the engines of an old power station.
+Kids: A cannon fires on the Janiculum every day at noon. Get there early if you like a bang.

@@ -8,7 +8,7 @@ No sign-up, no ads, and nothing about you is stored or sent.
 - https://kids.amuse.chat: the kids' side, in its own repo
 
 - `site/`: page words, layout, styles and scripts
-- `site/cities/`: the day and weekend plans, one text file for each city; `internal/days` reads and checks them
+- `site/cities/`: the day plans, one text file for each city, with its country and continent; `internal/days` reads and checks them
 - `cmd/site`: writes the pages to `dist/`
 - `internal/plan`, `internal/planner`, `cmd/tripswasm`: the first trip planner, in Go. The site no longer uses it: `/away/` now shows
   hand-written days, one file for each city in `site/cities/`
@@ -32,6 +32,13 @@ hidden otherwise. It is the same as on kids.amuse.chat: change `site/static/js/n
 ## Quick game
 Whenever the ball drop is hidden, the front page shows one of five tiny games by chance. Also the same as on kids.amuse.chat:
 change `site/static/js/quickgame.js` in both.
+
+## Your own city
+`/away/add/` keeps a plan in the page's own link, after the `#`, which browsers never send. It is shown as plain words, and web
+addresses in it are refused. Plans for everybody come as pull requests, so a person reads each one.
+
+## Time zones
+`site/static/js/timezones.js` and its test are the same as on kids.amuse.chat (`games/site/js/timezones.js`): change both.
 
 ## Visit counter
 Visits go to https://amusegrownups.goatcounter.com, separate from the kids site. To rename it, change

@@ -1,0 +1,46 @@
+    <h1><span aria-hidden="true">✏️</span> Add your own city</h1>
+    <p class="lead">Write one good day in a place you love. You get a link to keep, or to send to a friend.</p>
+    <noscript><p class="card">This page needs JavaScript. You can also add a city <a href="https://github.com/ganapathys-ramachandran/amuse.chat/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">as a text file</a>.</p></noscript>
+    <section class="mine" hidden>
+      <p class="muted mine-note">Somebody wrote this plan and gave you the link. Amuse hasn't read it.</p>
+      <div class="mine-plan"></div>
+      <div class="mine-do">
+        <button class="btn" type="button" data-do="copy">Copy the link</button>
+        <button class="btn" type="button" data-do="print">Print</button>
+        <button class="btn" type="button" data-do="change">Change it</button>
+      </div>
+      <p class="mine-says" role="status"></p>
+      <details class="card">
+        <summary>Share it with everyone on Amuse</summary>
+        <p class="mine-missing"></p>
+        <div class="mine-public">
+          <p>Your plan goes to GitHub, where anyone can read it. You need a free account there. A person reads every plan before it joins the site, and you're thanked in the credits.</p>
+          <p class="mine-how"></p>
+          <textarea class="mine-text" rows="8" readonly aria-label="Your plan as text"></textarea>
+          <p><a class="btn mine-send" target="_blank" rel="noopener noreferrer">Open GitHub</a></p>
+        </div>
+      </details>
+    </section>
+    <div class="maker trip" hidden>
+      <label>City <input name="city" maxlength="40" list="known" autocomplete="off"></label>
+      <datalist id="known">{{range .Cities}}<option value="{{.Name}}" data-id="{{.ID}}" data-emoji="{{.Emoji}}" data-country="{{.Country}}" data-continent="{{.Continent}}"></option>{{end}}</datalist>
+      <fieldset>
+        <label>Country <input name="country" maxlength="40" autocomplete="off"></label>
+        <label>Continent <select name="continent"><option value="">Pick one</option>{{range .Continents}}<option>{{.}}</option>{{end}}</select></label>
+        <label>Its picture <select name="emoji"><option>📍</option><option>🛕</option><option>🏰</option><option>🏖️</option><option>⛰️</option><option>🌉</option><option>🌳</option><option>🏛️</option><option>⛵</option><option>🌆</option><option>🚂</option><option>🏝️</option></select></label>
+      </fieldset>
+      <div class="maker-days"></div>
+      <button class="btn maker-more" type="button">Add another plan</button>
+      <p class="error maker-says" role="alert"></p>
+      <button class="btn maker-done" type="button">See my plan</button>
+      <p class="muted">What you write stays on this page and in your link. We don't store it or send it anywhere. Don't put in names, addresses or phone numbers.</p>
+    </div>
+    <template id="one-day">
+      <fieldset class="maker-day">
+        <legend></legend>
+        <label>A name for the day <input name="title" maxlength="60" autocomplete="off"></label>
+        {{- range .Labels}}
+        <label>{{if eq . "Rain"}}If it rains{{else if eq . "Kids"}}With kids{{else}}{{.}}{{end}} <textarea name="{{.}}" rows="2" maxlength="{{$.MaxWords}}"></textarea></label>
+        {{- end}}
+      </fieldset>
+    </template>

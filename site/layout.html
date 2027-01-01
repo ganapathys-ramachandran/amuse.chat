@@ -15,7 +15,8 @@
   <script src="/js/deck.js" defer></script>{{if not .Path}}
   <script src="/js/newyear.js" defer></script>
   <script src="/js/quickgame.js" defer></script>{{end}}
-  {{if .Days}}<script src="/js/days.js" defer></script>{{end}}
+  {{if eq .File "play"}}<script src="/js/timezones.js" defer></script>
+  {{end}}{{with .Script}}<script src="/js/{{.}}.js" defer></script>{{end}}
 </head>
 <body>
   <header class="site-header">
@@ -29,6 +30,7 @@
   </header>
   <main class="wrap home" id="main">
 {{if eq .File "home"}}    <p class="back"><a href="/">← Kids or grown-ups</a></p>
+{{else if eq .File "add"}}    <p class="back"><a href="/away/">← All cities</a></p>
 {{else if .Path}}    <p class="back"><a href="/unwind/">← All moments</a></p>
 {{end}}{{.Body}}  </main>
   <footer class="wrap site-footer">

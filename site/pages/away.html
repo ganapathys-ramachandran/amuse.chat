@@ -1,18 +1,21 @@
     <h1><span aria-hidden="true">🧳</span> A day or a weekend away</h1>
-    <p class="lead">Pick a city. Get one good day, or two. No form to fill in.</p>
+    <p class="lead">Pick a city. Get one good day, or two.</p>
+    <p class="add-city"><a class="btn" href="/away/add/"><span aria-hidden="true">✏️</span> Add your own city</a></p>
     <div class="picker" hidden>
       <div class="pick-long" role="group" aria-label="How long?">
         <button type="button" data-long="day" aria-pressed="true">One day</button>
         <button type="button" data-long="weekend" aria-pressed="false">Whole weekend</button>
       </div>
-      <div class="pick-city" role="group" aria-label="Which city?"></div>
+      <div class="pick-continent" role="group" aria-label="Which continent?"></div>
+      <div class="pick-city"></div>
     </div>
     {{- range .Cities}}
-    <section class="city" id="{{.ID}}">
-      <h2><span aria-hidden="true">{{.Emoji}}</span> {{.Name}}</h2>
-      {{- range $i, $day := .Days}}
+    <section class="city" id="{{.ID}}" data-country="{{.Country}}" data-continent="{{.Continent}}">
+      <h2><span aria-hidden="true">{{.Emoji}}</span> {{.Name}} <small>{{if ne .Country .Name}}{{.Country}}, {{end}}{{.Continent}}</small></h2>
+      <div class="picker pick-plan" role="group" aria-label="Which plan?" hidden></div>
+      {{- range .Days}}
       <article class="card day">
-        <h3><span class="when">{{if $i}}The slow day{{else}}The big day{{end}}</span> {{.Title}}</h3>
+        <h3><span class="when"></span> <span class="title">{{.Title}}</span></h3>
         <ol class="stops">
           {{- range .Stops}}
           <li><strong>{{.When}}</strong> <span>{{.Words}}</span></li>
@@ -22,8 +25,7 @@
         <p class="tip"><span aria-hidden="true">🧒</span> <strong>With kids:</strong> {{.Kids}}</p>
       </article>
       {{- end}}
+      <p class="muted">Know another good day in {{.Name}}? <a href="/away/add/#{{.ID}}">Add a plan</a></p>
     </section>
     {{- end}}
-    <p class="muted">Know a city well? <a href="https://github.com/ganapathys-ramachandran/amuse.chat/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Add it for everyone</a>, with your name in the credits.</p>
-    <button class="btn day-other" type="button" hidden>Show me the other day</button>
-    <p class="muted day-note">Closing days and free entry were checked in December 2026. They can change, so look before you go.</p>
+    <p class="muted day-note">Opening hours, closing days and prices change, so look before you go.</p>

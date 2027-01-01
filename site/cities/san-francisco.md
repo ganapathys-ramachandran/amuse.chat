@@ -1,4 +1,6 @@
 # 🌉 San Francisco
+Country: United States
+Continent: North America
 
 ## Bridge and bay
 Morning: Start at the Ferry Building. The farmers market is there on Saturdays from 8 to 2, and on Tuesdays and Thursdays from 10 to 2.
@@ -15,3 +17,11 @@ Afternoon: Golden Gate Park along JFK Promenade, which has no cars at all. Rent 
 Evening: Keep going west until the park runs out. That's Ocean Beach, and the sun goes down right in front of you.
 Rain: The California Academy of Sciences, inside the park.
 Kids: Scooters and bikes are easy on the promenade: it's wide, and there's no traffic.
+
+## Stairs, then the edge of the land
+Morning: The 16th Avenue Tiled Steps, 163 of them, and Grandview Park just above.
+Lunch: Noodles or dumplings with vegetables in the Inner Sunset.
+Afternoon: The Lands End trail, along the cliffs, with the Golden Gate Bridge appearing between the trees.
+Evening: The ruins of the Sutro Baths, where the trail ends, for the sunset. Bring the big jacket again.
+Rain: The Cable Car Museum, where you can watch the wheels that pull every cable.
+Kids: The tiled steps hide animals, fish and stars. Count as you climb.

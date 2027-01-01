@@ -1,4 +1,6 @@
 # 🗼 Tokyo
+Country: Japan
+Continent: Asia
 
 ## Old gate, new lights
 Morning: Senso-ji temple in Asakusa. Go early, when it's just you and the pigeons.
@@ -15,3 +17,11 @@ Afternoon: Nezu Shrine, and its tunnel of small red gates.
 Evening: A sento, a neighborhood hot bath. Wash first, then soak, then say nothing for a while.
 Rain: The Tokyo National Museum, in Ueno Park. Check its closing days.
 Kids: Yanaka loves cats. Count the cat statues.
+
+## A little train to the big Buddha
+Morning: Take the train to Kamakura, about an hour south, and walk up to the Tsurugaoka Hachimangu shrine.
+Lunch: Komachi Street, for anything made of purple sweet potato.
+Afternoon: The Enoden, a tiny old train, to Hase. The Great Buddha has sat there, outdoors, for more than 700 years.
+Evening: The beach at Yuigahama. On a very clear day, go one bay further for Mount Fuji.
+Rain: Hase-dera temple, which has a small cave to walk through.
+Kids: The Enoden squeezes between houses. Sit by the window and look into nobody's kitchen.

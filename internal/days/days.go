@@ -1,11 +1,14 @@
-// Package days reads the one-day and weekend plans: one small text file for each city, so adding a city never means changing code.
+// Package days reads the day plans: one small text file for each city, with as many plans as people add, so a new city or plan never
+// means changing code.
 package days
 
 import (
+	"cmp"
 	"fmt"
 	"io/fs"
 	"path"
 	"regexp"
+	"slices"
 	"strings"
 	"unicode/utf8"
 )
@@ -13,12 +16,18 @@ import (
 // MaxWords is the longest a line may be, in letters, so that a day fits on a phone.
 const MaxWords = 230
 
+// MaxDays keeps a city's row of buttons short enough to choose from.
+const MaxDays = 12
+
+// Continents are the ones a city can be on, in the order the page shows them.
+var Continents = []string{"Africa", "Asia", "Europe", "North America", "Oceania", "South America", "Antarctica"}
+
 // Labels are the lines every day has, in this order.
 var Labels = []string{"Morning", "Lunch", "Afternoon", "Evening", "Rain", "Kids"}
 
 type City struct {
-	ID, Emoji, Name string
-	Days            [2]Day // the big one, then the slow one
+	ID, Emoji, Name, Country, Continent string
+	Days                                []Day
 }
 
 type Day struct {
@@ -30,7 +39,7 @@ type Stop struct{ When, Words string }
 
 var fileName = regexp.MustCompile(`^[a-z]+(-[a-z]+)*\.md$`)
 
-// Load reads every city in dir, in the order of their file names.
+// Load reads every city in dir, by continent, then country, then name.
 func Load(files fs.FS, dir string) ([]City, error) {
 	entries, err := fs.ReadDir(files, dir)
 	if err != nil {
@@ -55,6 +64,17 @@ func Load(files fs.FS, dir string) ([]City, error) {
 		c.ID = strings.TrimSuffix(e.Name(), ".md")
 		cities = append(cities, c)
 	}
+	home := map[string]City{} // the first city of each country
+	for _, c := range cities {
+		if first, ok := home[c.Country]; ok && first.Continent != c.Continent {
+			return nil, fmt.Errorf("%s.md: %s is in %s here, but in %s in %s.md", c.ID, c.Country, c.Continent, first.Continent, first.ID)
+		} else if !ok {
+			home[c.Country] = c
+		}
+	}
+	slices.SortFunc(cities, func(a, b City) int {
+		return cmp.Or(slices.Index(Continents, a.Continent)-slices.Index(Continents, b.Continent), strings.Compare(a.Country, b.Country), strings.Compare(a.Name, b.Name))
+	})
 	return cities, nil
 }
 
@@ -80,17 +100,37 @@ func Parse(text string) (City, error) {
 			if err := closed(); err != nil {
 				return c, err
 			}
-			if day++; day > 1 {
-				return c, fmt.Errorf("line %d: a city has two days, a big one and a slow one", n)
+			if c.Country == "" || c.Continent == "" {
+				return c, fmt.Errorf("line %d: under the city's name, say where it is: \"Country: Japan\", then \"Continent: Asia\"", n)
 			}
-			c.Days[day].Title, label = strings.TrimSpace(line[3:]), 0
+			if day++; day == MaxDays {
+				return c, fmt.Errorf("line %d: %d plans are enough for one city", n, MaxDays)
+			}
+			title := strings.TrimSpace(line[3:])
+			for _, d := range c.Days {
+				if strings.EqualFold(d.Title, title) {
+					return c, fmt.Errorf("line %d: there is already a plan called %q", n, title)
+				}
+			}
+			c.Days, label = append(c.Days, Day{Title: title}), 0
 		case strings.HasPrefix(line, "# "):
 			emoji, name, ok := strings.Cut(strings.TrimSpace(line[2:]), " ")
 			if !ok || c.Name != "" || emoji[0] < utf8.RuneSelf {
 				return c, fmt.Errorf("line %d: write the city once, as an emoji and a name, such as \"# 🗽 New York\"", n)
 			}
 			c.Emoji, c.Name = emoji, strings.TrimSpace(name)
+		case day < 0 && c.Name != "" && strings.HasPrefix(line, "Country:"):
+			if c.Country = strings.TrimSpace(strings.TrimPrefix(line, "Country:")); c.Country == "" {
+				return c, fmt.Errorf("line %d: which country?", n)
+			}
+		case day < 0 && c.Name != "" && strings.HasPrefix(line, "Continent:"):
+			if c.Continent = strings.TrimSpace(strings.TrimPrefix(line, "Continent:")); !slices.Contains(Continents, c.Continent) {
+				return c, fmt.Errorf("line %d: the continent is one of %s", n, strings.Join(Continents, ", "))
+			}
 		default:
+			if c.Name == "" {
+				return c, fmt.Errorf("line %d: the first line is the city, such as \"# 🗽 New York\"", n)
+			}
 			if day < 0 {
 				return c, fmt.Errorf("line %d: start a day first, such as \"## Bridge and bay\"", n)
 			}
@@ -123,8 +163,8 @@ func Parse(text string) (City, error) {
 	if err := closed(); err != nil {
 		return c, err
 	}
-	if day != 1 {
-		return c, fmt.Errorf("a city has two days, each starting with \"## \" and a title")
+	if day < 0 {
+		return c, fmt.Errorf("a city needs at least one plan, starting with \"## \" and a title")
 	}
 	return c, nil
 }

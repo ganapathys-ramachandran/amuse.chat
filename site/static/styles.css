@@ -195,7 +195,13 @@ button, summary { -webkit-user-select: none; user-select: none; }
 .days li { display: grid; grid-template-columns: 6.5rem 1fr; gap: .7rem; border-top: 1px solid var(--rule); padding: .8rem 0; }
 /* A day or a weekend away (js/days.js) */
 .picker { display: grid; gap: .9rem; margin: 0 0 1.2rem; }
-.pick-long, .pick-city { display: flex; flex-wrap: wrap; gap: .5rem; }
+.pick-long, .pick-continent, .country, .pick-plan, .mine-do { display: flex; flex-wrap: wrap; gap: .5rem; }
+.pick-plan { margin: 0 0 1rem; }
+.countries { display: grid; gap: .8rem; }
+.country-name { flex-basis: 100%; margin: 0 0 -.2rem; font-weight: 700; color: var(--muted); }
+.add-city { margin: 0 0 1.2rem; }
+.add-city .btn { text-decoration: none; }
+h2 small { display: block; font-size: .95rem; font-weight: 600; color: var(--muted); }
 .picker button { font: inherit; font-weight: 700; min-height: 44px; padding: .4em 1em; border: 2px solid var(--edge); border-radius: 999px; background: var(--card); color: var(--fg); cursor: pointer; }
 .picker button[aria-pressed="true"] { background: #c2410c; border-color: #c2410c; color: #fff; }
 .city { scroll-margin-top: .5rem; }
@@ -207,7 +213,41 @@ button, summary { -webkit-user-select: none; user-select: none; }
 .stops li { padding: .7rem 0; border-top: 1px solid var(--rule); }
 .stops strong { display: block; font-size: .9rem; color: var(--muted); }
 .tip { margin: .5rem 0 0; font-size: .95rem; }
-.day-other { margin: 0 0 1rem; }
+/* Play a while (js/play.js) */
+.play-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.picker.play-names button { border-radius: 16px; line-height: 1.2; }
+.play-board h2 { margin: .6rem 0; font-size: 1.25rem; }
+.play-places { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.play-place { margin: 0; padding: .7rem; border: 2px solid var(--edge); border-radius: 14px; text-align: center; }
+.play-place strong { display: block; font-size: 1.15rem; }
+.play-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: .5rem; }
+.play-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
+.play-pick { font: inherit; font-weight: 700; min-height: 48px; padding: .3em .5em; border: 2px solid var(--edge); border-radius: 14px; background: var(--bg); color: var(--fg); cursor: pointer; touch-action: manipulation; }
+.play-pick[aria-pressed="true"] { background: #c2410c; border-color: #c2410c; color: #fff; }
+.play-pick:disabled { opacity: .55; cursor: default; }
+.play-pick.right { background: #237032; border-color: #237032; color: #fff; opacity: 1; }
+.play-pick.fruit { font-size: 1.6rem; min-width: 3.1rem; }
+.play-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.play-news { min-height: 1.5em; margin: .7rem 0 0; font-weight: 700; color: var(--accent); }
+.play-done p { margin: 0 0 .4rem; padding: .5rem .7rem; border-radius: 12px; background: var(--bg); border: 1px solid var(--rule); }
+.play-guess { margin: .6rem 0; font-size: 2rem; letter-spacing: .1em; }
+.play-tries { margin: 0; padding-left: 1.5rem; }
+.home .play-word { font-size: 2rem; margin: .4rem 0; }
+.play-not { margin: 0 0 .5rem; padding-left: 1.3rem; font-size: 1.15rem; }
+.btn.plain { background: var(--card); color: var(--accent); border: 2px solid var(--accent); }
+.btn:disabled { opacity: .5; cursor: default; }
+@media (max-width: 26rem) { .play-grid .play-pick { font-size: .78rem; padding: .2em .1em; } }
+/* Add your own city (js/mycity.js) */
+.maker textarea, .mine-text { font: inherit; width: 100%; padding: .5rem .6rem; border-radius: 10px; border: 1px solid var(--muted); background: var(--bg); color: var(--fg); resize: vertical; }
+.maker-days { display: grid; gap: 1.5rem; }
+.trip .maker-day { grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--rule); padding-top: 1rem; }
+.maker .btn { justify-self: start; }
+.maker-says:empty, .mine-says:empty, .mine-missing:empty { display: none; }
+.mine h2 { overflow-wrap: anywhere; } .mine h2:focus { outline: none; }
+.mine .day { overflow-wrap: anywhere; }
+.mine-do { margin: 1rem 0; }
+.mine-send { text-decoration: none; }
+@media print { .site-header, .site-footer, .back, .mine-do, .mine-says, .mine details, .mine-note, .lead { display: none; } }
 .src { font-size: .85rem; margin-top: 2rem; }
 @media (max-width: 30rem) { .brand small { display: none; } .kofi-word { display: none; } }
 @media (max-width: 24rem) { .home .corners.four { grid-template-columns: minmax(0, 1fr); } }

@@ -1,4 +1,6 @@
 # 🗽 New York
+Country: United States
+Continent: North America
 
 ## Over and under the big sights
 Morning: Walk the Brooklyn Bridge from the Manhattan side, early, before it fills up.
@@ -15,3 +17,11 @@ Afternoon: The Metropolitan Museum of Art. Pick two rooms, not twenty. It's clos
 Evening: The Roosevelt Island tram: a cable car over the river for the price of a subway ride.
 Rain: Stay longer in the museum. That's what it's for.
 Kids: At the museum, go straight to the Egyptian temple. It's a whole building, indoors.
+
+## Brooklyn, slowly
+Morning: The Brooklyn Botanic Garden, before the day gets warm.
+Lunch: Falafel or a big sandwich, carried into Prospect Park.
+Afternoon: Prospect Park: the Long Meadow, the lake, and the best nap in the city.
+Evening: The Brooklyn Heights Promenade, for the whole skyline lighting up across the water.
+Rain: The Brooklyn Museum, next door to the garden. Check its closing days.
+Kids: Prospect Park has an old carousel, which turns in the warmer months.

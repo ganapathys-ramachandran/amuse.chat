@@ -1,4 +1,6 @@
 # 🌬️ Chicago
+Country: United States
+Continent: North America
 
 ## Mirrors and bridges
 Morning: Millennium Park, and your own stretched face in Cloud Gate, the big silver bean.
@@ -15,3 +17,11 @@ Afternoon: North Avenue Beach. In winter, a brisk walk and a hot chocolate count
 Evening: The lakefront path back towards downtown, with the lights coming on ahead of you.
 Rain: The zoo's indoor houses, one after another.
 Kids: The zoo is small enough to finish before anyone melts down.
+
+## The train that goes round
+Morning: The Garfield Park Conservatory: palms, ferns and cactuses under glass. See if you need to book.
+Lunch: Bean tacos in Pilsen.
+Afternoon: The murals along 16th and 18th Streets, a few blocks from lunch.
+Evening: Ride the Brown Line around the Loop at dusk, past office windows at their own height.
+Rain: The Harold Washington Library, with a quiet glass-roofed garden room on the top floor.
+Kids: On the train, choose the side with the river for the bridge.

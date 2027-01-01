@@ -1,4 +1,6 @@
 # 🦁 Singapore
+Country: Singapore
+Continent: Asia
 
 ## Heat, food, lights
 Morning: The Marina Bay waterfront and the Merlion, before the sun means it.
@@ -15,3 +17,11 @@ Afternoon: A nap. Then a rented bike at East Coast Park.
 Evening: Stay by the sea there while the ships light up on the horizon.
 Rain: The National Gallery, in the old city hall.
 Kids: The Botanic Gardens has a children's garden. Bring a towel.
+
+## A bridge like a wave
+Morning: The Southern Ridges: start at Mount Faber and walk over Henderson Waves, a wooden bridge that curls above the trees.
+Lunch: Tiong Bahru Market, upstairs, for whatever has the nicest queue and no meat in it.
+Afternoon: The streets around it: rounded white flats from the 1930s, small shops and a lot of cats painted or real.
+Evening: Chinatown, with the Sri Mariamman temple and the Buddha Tooth Relic Temple a few minutes apart.
+Rain: The Asian Civilisations Museum, by the river.
+Kids: You may meet monkeys on the ridges. Look, don't feed, and keep snacks in the bag.

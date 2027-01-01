@@ -1,4 +1,6 @@
 # 🎡 London
+Country: United Kingdom
+Continent: Europe
 
 ## Along the river
 Morning: Tower Bridge first, then walk west with the river on your right.
@@ -15,3 +17,11 @@ Afternoon: Walk Regent's Canal from Little Venice to Camden, past painted boats 
 Evening: Primrose Hill, a few minutes from the canal. Sit down and let the city do the work.
 Rain: The Wellcome Collection: free, strange and full of chairs.
 Kids: Give each child one thing to find at the museum: a cat, a crown, a lion.
+
+## Where east meets west
+Morning: Greenwich: the old tea ship Cutty Sark, then up the hill to the Royal Observatory for the view.
+Lunch: Greenwich Market, for something hot from a stall.
+Afternoon: Walk under the Thames through the foot tunnel, and look back at Greenwich from the other side.
+Evening: A boat back up the river as the lights come on.
+Rain: The National Maritime Museum, at the bottom of the hill.
+Kids: At the Observatory, stand with one foot in the east of the world and one in the west.

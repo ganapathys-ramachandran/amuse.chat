@@ -17,11 +17,15 @@ You can do this on GitHub with the pencil button.
 Each one is a single `<li>…</li>` line. Copy a line, change the words, and it joins the daily rotation.
 For a riddle, keep the `<details>` part around the answer. For a fact, put a link to your source in the pull request.
 
-## Add a city (no coding, 20 minutes)
+## Add a city or another plan (no coding, 20 minutes)
+
+The easy way: write it at [amuse.chat/away/add](https://amuse.chat/away/add/), then open "Share it with everyone on Amuse". It
+brings you to GitHub with the file filled in. By hand:
 
 1. Copy any file in `site/cities/`, such as `chennai.md`, and name it after your city: `mexico-city.md`.
-2. Change the words. The first line is an emoji and the city. Then come two days, a big one and a slow one, each with
-   the same six lines: Morning, Lunch, Afternoon, Evening, Rain and Kids. Keep each line under 230 letters.
+2. Change the words. The first line is an emoji and the city, then `Country:` and `Continent:`. Then come the plans, as many
+   as you like up to 12: a name for the day, and the same six lines: Morning, Lunch, Afternoon, Evening, Rain and Kids. Keep
+   each line under 230 letters. To add a plan to a city that is there, write it at the end of its file.
 3. Send a pull request. The page, the button and "Surprise me" pick up your city by themselves, and the checks tell you
    which line to mend if something is missing.
 
@@ -33,6 +37,12 @@ vegetarian. Check closing days on the official site, and put those links in the 
 Each game is one function in `GAMES` in `site/static/js/quickgame.js`: a title, a board and what a tap does, with no page
 code. No clock, no losing. Add how to win it to `tests/quickgame.test.js`. The same file is used on
 [kids.amuse.chat](https://github.com/ganapathys-ramachandran/kids.amuse.chat), so send it there too.
+
+## Add a game for grown-ups (a little JavaScript)
+
+Each one is a function in `GAMES` in `site/static/js/play.js` and a button in `site/pages/play.html`. More words for "Sort the
+sixteen" and "Don't say it" are rows at the top of that file. A new place for "What time is it there?" is a row in
+`site/static/js/timezones.js`, which the kids' site has too.
 
 ## Other ways to help
 

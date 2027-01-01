@@ -2,12 +2,25 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { plan, surprise } = require("../site/static/js/days.js");
+const { plan, surprise, groups } = require("../site/static/js/days.js");
 
-test("one day shows one, a weekend shows both", () => {
-  assert.deepEqual(plan("day", 0), [{ hidden: false, when: "The big day" }, { hidden: true, when: "The slow day" }]);
-  assert.deepEqual(plan("day", 1).map((d) => d.hidden), [true, false]);
-  assert.deepEqual(plan("weekend", 1), [{ hidden: false, when: "Saturday" }, { hidden: false, when: "Sunday" }]);
+const shown = (...args) => plan(...args).flatMap((d, i) => (d.hidden ? [] : [[i, d.when]]));
+
+test("one day shows the chosen plan", () => {
+  assert.deepEqual(shown(3, "day", 0), [[0, "Plan 1 of 3"]]);
+  assert.deepEqual(shown(3, "day", 2), [[2, "Plan 3 of 3"]]);
+  assert.deepEqual(shown(1, "day", 0), [[0, ""]]);
+});
+
+test("a weekend shows two in a row, and the chosen one is always there", () => {
+  assert.deepEqual(shown(3, "weekend", 0), [[0, "Saturday"], [1, "Sunday"]]);
+  assert.deepEqual(shown(3, "weekend", 1), [[1, "Saturday"], [2, "Sunday"]]);
+  assert.deepEqual(shown(3, "weekend", 2), [[1, "Saturday"], [2, "Sunday"]]);
+  assert.deepEqual(shown(1, "weekend", 0), [[0, "Saturday"]]);
+});
+
+test("cities are grouped in the order they come", () => {
+  assert.deepEqual(groups(["ab", "ac", "b", "ad"], (s) => s[0]), [{ name: "a", items: ["ab", "ac", "ad"] }, { name: "b", items: ["b"] }]);
 });
 
 test("a surprise is any other city", () => {
